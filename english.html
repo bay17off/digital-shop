@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeakFlow — Онлайн-школа английского языка</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: #f8fafc; color: #0f172a; line-height: 1.5; }
+        a { text-decoration: none; color: inherit; }
+        .bar { background: #1d4ed8; color: #fff; text-align: center; padding: 8px; font-size: 13px; font-weight: 700; }
+        .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+        header { padding: 20px 0; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: 900; color: #2563eb; }
+        .nav { display: flex; gap: 24px; font-size: 14px; font-weight: 600; color: #475569; }
+        .nav a:hover { color: #2563eb; }
+        .btn { background: #2563eb; color: #fff; font-weight: 700; padding: 13px 26px; border-radius: 12px; border: none; cursor: pointer; display: inline-block; transition: 0.2s; }
+        .btn:hover { background: #1d4ed8; transform: translateY(-2px); }
+        .hero { padding: 70px 0 50px; text-align: center; }
+        .tag { display: inline-block; padding: 6px 14px; border-radius: 99px; background: #dbeafe; color: #1e40af; font-size: 12px; font-weight: 800; margin-bottom: 16px; }
+        .hero h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 900; margin-bottom: 16px; line-height: 1.12; }
+        .hero p { color: #475569; max-width: 580px; margin: 0 auto 28px; font-size: 18px; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 30px 0; text-align: center; }
+        .stat { background: #fff; padding: 22px; border-radius: 18px; border: 1px solid #e2e8f0; }
+        .stat strong { font-size: 28px; color: #2563eb; display: block; }
+        .sec { padding: 50px 0; }
+        .box { background: #fff; border-radius: 24px; padding: 32px; border: 1px solid #e2e8f0; box-shadow: 0 15px 35px -15px rgba(15, 23, 42, 0.08); }
+        .quiz-q { margin-bottom: 20px; }
+        .quiz-q p { font-weight: 700; margin-bottom: 10px; }
+        .quiz-opts { display: flex; gap: 10px; flex-wrap: wrap; }
+        .q-btn { padding: 10px 16px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; font-weight: 600; }
+        .q-btn.picked { background: #2563eb; color: #fff; border-color: #2563eb; }
+        .calc-row { margin-bottom: 22px; }
+        .calc-row label { display: block; font-weight: 700; margin-bottom: 8px; }
+        select, input[type="range"] { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 15px; }
+        .total-box { background: #eff6ff; padding: 22px; border-radius: 18px; display: flex; justify-content: space-between; align-items: center; margin-top: 20px; flex-wrap: wrap; gap: 12px; }
+        .total-price { font-size: 30px; font-weight: 900; color: #2563eb; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        footer { text-align: center; padding: 30px 0; color: #64748b; font-size: 13px; border-top: 1px solid #e2e8f0; margin-top: 50px; }
+        @media (max-width: 768px) { .nav { display: none; } .stats { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="bar">Демо-проект из портфолио Digital Shop • Сайт с тестом уровня и калькулятором</div>
+    <div class="wrap">
+        <header>
+            <div class="logo">SpeakFlow</div>
+            <nav class="nav">
+                <a href="#test">Тест уровня</a>
+                <a href="#calc">Калькулятор</a>
+                <a href="#reviews">Отзывы</a>
+            </nav>
+            <a href="#calc" class="btn" style="padding: 10px 20px; font-size: 14px;">Пробный урок</a>
+        </header>
+
+        <section class="hero">
+            <div class="tag">Первый вводный урок — 0 ₽</div>
+            <h1>Заговорите на английском за 3 месяца без скучной зубрёжки</h1>
+            <p>Индивидуальные занятия 1-на-1 с преподавателем на интерактивной платформе. Подберём программу под вашу цель.</p>
+            <a href="#test" class="btn">Узнать свой уровень за 1 минуту</a>
+        </section>
+
+        <div class="stats">
+            <div class="stat"><strong>4 500+</strong><span>Учеников заговорили свободно</span></div>
+            <div class="stat"><strong>80%</strong><span>Урока — разговорная практика</span></div>
+            <div class="stat"><strong>4.95 ★</strong><span>Оценка платформы</span></div>
+        </div>
+
+        <section id="test" class="sec">
+            <div class="box">
+                <h2 style="margin-bottom: 8px;">Экспресс-тест: проверьте свой уровень</h2>
+                <p style="color: #64748b; font-size: 14px; margin-bottom: 24px;">Выберите правильный вариант в каждом вопросе:</p>
+
+                <div class="quiz-q">
+                    <p>1. She ___ to London every summer.</p>
+                    <div class="quiz-opts" data-q="1">
+                        <button class="q-btn" onclick="pickAnswer(this, 0)">go</button>
+                        <button class="q-btn" onclick="pickAnswer(this, 1)">goes</button>
+                        <button class="q-btn" onclick="pickAnswer(this, 0)">going</button>
+                    </div>
+                </div>
+
+                <div class="quiz-q">
+                    <p>2. I have lived in Moscow ___ 2019.</p>
+                    <div class="quiz-opts" data-q="2">
+                        <button class="q-btn" onclick="pickAnswer(this, 0)">for</button>
+                        <button class="q-btn" onclick="pickAnswer(this, 1)">since</button>
+                        <button class="q-btn" onclick="pickAnswer(this, 0)">from</button>
+                    </div>
+                </div>
+
+                <div class="quiz-q">
+                    <p>3. If I ___ you, I would accept this offer.</p>
+                    <div class="quiz-opts" data-q="3">
+                        <button class="q-btn" onclick="pickAnswer(this, 0)">was</button>
+                        <button class="q-btn" onclick="pickAnswer(this, 0)">am</button>
+                        <button class="q-btn" onclick="pickAnswer(this, 1)">were</button>
+                    </div>
+                </div>
+
+                <button onclick="checkQuiz()" class="btn" style="margin-top: 8px;">Показать мой результат</button>
+                <div id="quizResult" style="margin-top: 16px; font-weight: 800; color: #1d4ed8; font-size: 16px;"></div>
+            </div>
+        </section>
+
+        <section id="calc" class="sec" style="padding-top: 10px;">
+            <div class="box">
+                <h2 style="margin-bottom: 20px;">Калькулятор стоимости курса</h2>
+                
+                <div class="calc-row">
+                    <label>Цель обучения:</label>
+                    <select id="goal" onchange="calcPrice()">
+                        <option value="1100">Для себя и путешествий (1 100 ₽ / урок)</option>
+                        <option value="1400">Для работы и IT-собеседований (1 400 ₽ / урок)</option>
+                        <option value="1600">Подготовка к экзаменам (1 600 ₽ / урок)</option>
+                    </select>
+                </div>
+
+                <div class="calc-row">
+                    <label>Количество уроков: <span id="lessonsCount" style="color: #2563eb;">8</span> уроков <span id="discountTag" style="color: #16a34a; font-size: 13px;"></span></label>
+                    <input type="range" id="lessons" min="4" max="32" step="4" value="8" oninput="calcPrice()">
+                </div>
+
+                <div class="total-box">
+                    <div>
+                        <div style="font-size: 13px; color: #475569;">Итоговая стоимость пакета:</div>
+                        <div class="total-price" id="totalResult">8 800 ₽</div>
+                    </div>
+                    <button onclick="alert('Заявка на бесплатный вводный урок отправлена! (Демо)')" class="btn">Забрать бесплатный урок</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews" class="sec" style="padding-top: 10px;">
+            <h2 style="margin-bottom: 20px;">Отзывы студентов</h2>
+            <div class="grid-3">
+                <div class="box" style="padding: 22px;">
+                    <div style="color: #f59e0b; margin-bottom: 8px;">★★★★★</div>
+                    <p style="font-size: 14px; color: #475569; margin-bottom: 12px;">«За 4 месяца подтянула уровень с Elementary до уверенного разговорного перед переездом».</p>
+                    <strong style="font-size: 13px; color: #2563eb;">Екатерина С.</strong>
+                </div>
+                <div class="box" style="padding: 22px;">
+                    <div style="color: #f59e0b; margin-bottom: 8px;">★★★★★</div>
+                    <p style="font-size: 14px; color: #475569; margin-bottom: 12px;">«Готовился к техническому собеседованию в зарубежную IT-компанию. Оффер получен!».</p>
+                    <strong style="font-size: 13px; color: #2563eb;">Никита Т.</strong>
+                </div>
+                <div class="box" style="padding: 22px;">
+                    <div style="color: #f59e0b; margin-bottom: 8px;">★★★★★</div>
+                    <p style="font-size: 14px; color: #475569; margin-bottom: 12px;">«Очень удобная платформа, все словари и упражнения в одном окне, не нужно покупать учебники».</p>
+                    <strong style="font-size: 13px; color: #2563eb;">Марина Л.</strong>
+                </div>
+            </div>
+        </section>
+    </div>
+    <footer>© 2026 SpeakFlow • Пример сайта из портфолио Digital Shop</footer>
+
+    <script>
+        var scores = { 1: 0, 2: 0, 3: 0 };
+        function pickAnswer(btn, isCorrect) {
+            var parent = btn.parentElement;
+
+var qNum = parent.getAttribute('data-q');
+parent.querySelectorAll('.q-btn').forEach(function(b) { b.classList.remove('picked'); });
+btn.classList.add('picked');
+scores = isCorrect;
+}
+function checkQuiz() {
+var total = scores + scores + scores;
+var res = document.getElementById('quizResult');
+if (total === 3) { res.textContent = 'Результат: 3 из 3! Ваш уровень — Intermediate / Upper-Intermediate.'; }
+else if (total === 2) { res.textContent = 'Результат: 2 из 3! Ваш уровень — Pre-Intermediate. Отличная база!'; }
+else { res.textContent = 'Результат: ' + total + ' из 3. Ваш уровень — Elementary. Поможем быстро разговориться!'; }
+}
+function calcPrice() {
+var rate = Number(document.getElementById('goal').value);
+var count = Number(document.getElementById('lessons').value);
+document.getElementById('lessonsCount').textContent = count;
+var total = rate * count;
+if (count >= 16) {
+total = Math.round(total * 0.85);
+document.getElementById('discountTag').textContent = '(Скидка 15% применена!)';
+} else {
+document.getElementById('discountTag').textContent = '';
+}
+document.getElementById('totalResult').textContent = total.toLocaleString('ru-RU') + ' ₽';
+}
+
+
