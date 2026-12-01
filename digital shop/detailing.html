@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX DETAILING — Студия детейлинга</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #060911; color: #f8fafc; line-height: 1.5; }
+        a { text-decoration: none; color: inherit; }
+        .demo-bar { background: linear-gradient(90deg, #1e3a8a, #0284c7); color: white; text-align: center; padding: 10px; font-size: 13px; font-weight: 700; }
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+        header { padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 22px; font-weight: 900; color: #38bdf8; }
+        .btn { background: #38bdf8; color: #060911; font-weight: 800; padding: 12px 24px; border-radius: 12px; border: none; cursor: pointer; display: inline-block; transition: 0.2s; }
+        .btn:hover { transform: translateY(-2px); background: #7dd3fc; }
+        .hero { padding: 70px 0 50px; text-align: center; }
+        .hero h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 900; margin-bottom: 16px; }
+        .hero p { color: #94a3b8; max-width: 580px; margin: 0 auto 28px; font-size: 17px; }
+        .panel { background: #0f172a; border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 24px; padding: 30px; margin: 40px 0; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab { padding: 10px 18px; border-radius: 10px; background: #1e293b; color: #94a3b8; border: none; font-weight: 700; cursor: pointer; }
+        .tab.active { background: #38bdf8; color: #060911; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+        .item { background: #1e293b; padding: 14px 18px; border-radius: 12px; cursor: pointer; display: flex; justify-content: space-between; border: 1px solid transparent; }
+        .item.active { border-color: #38bdf8; background: rgba(56, 189, 248, 0.15); }
+        .total { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+        .compare { position: relative; height: 180px; border-radius: 16px; overflow: hidden; margin: 20px 0; background: #334155; }
+        .before { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #cbd5e1; }
+        .after { position: absolute; inset: 0; width: 50%; background: linear-gradient(135deg, #0284c7, #38bdf8); display: flex; align-items: center; justify-content: center; font-weight: 900; color: #060911; border-right: 3px solid white; overflow: hidden; }
+        input[type="range"] { width: 100%; accent-color: #38bdf8; }
+        input[type="tel"] { padding: 14px; border-radius: 12px; border: 1px solid #334155; background: #060911; color: white; width: 240px; margin-right: 8px; }
+        footer { text-align: center; padding: 30px 0; color: #64748b; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="demo-bar">Демо-проект из портфолио Digital Shop • Лендинг с калькулятором</div>
+    <div class="container">
+        <header>
+            <div class="logo">APEX DETAILING</div>
+            <a href="#book" class="btn">Записаться</a>
+        </header>
+
+        <section class="hero">
+            <h1>Идеальный блеск и защита кузова за 1 день</h1>
+            <p>Полировка, керамика 9H, бронеплёнка и химчистка салона с гарантией до 3 лет.</p>
+            <a href="#calc" class="btn">Рассчитать стоимость</a>
+        </section>
+
+        <section id="calc" class="panel">
+            <h2 style="margin-bottom: 16px;">Калькулятор стоимости услуг</h2>
+            <div class="tabs">
+                <button class="tab active" onclick="setMult(1, this)">Седан</button>
+                <button class="tab" onclick="setMult(1.2, this)">Кроссовер (+20%)</button>
+                <button class="tab" onclick="setMult(1.4, this)">Внедорожник (+40%)</button>
+            </div>
+            <div class="grid-2">
+                <div class="item active" onclick="toggleOpt(this, 3500)"><span>Детейлинг-мойка</span><strong>3 500 ₽</strong></div>
+                <div class="item active" onclick="toggleOpt(this, 14000)"><span>Полировка кузова</span><strong>14 000 ₽</strong></div>
+                <div class="item" onclick="toggleOpt(this, 18000)"><span>Керамика 9H</span><strong>18 000 ₽</strong></div>
+                <div class="item" onclick="toggleOpt(this, 9500)"><span>Химчистка салона</span><strong>9 500 ₽</strong></div>
+            </div>
+            <div class="total">
+                <div><span style="color: #94a3b8; font-size: 14px;">Итого:</span> <strong id="sum" style="font-size: 30px; color: #38bdf8; margin-left: 10px;">17 500 ₽</strong></div>
+                <a href="#book" class="btn">Зафиксировать цену</a>
+            </div>
+        </section>
+
+        <section class="panel" style="text-align: center;">
+            <h2>Сравнение До и После полировки</h2>
+            <div class="compare">
+                <div class="before">ДО: Царапины и матовый налёт</div>
+                <div class="after" id="afterBox">ПОСЛЕ: Глубокий глянец</div>
+            </div>
+            <input type="range" min="10" max="90" value="50" oninput="document.getElementById('afterBox').style.width = this.value + '%'">
+        </section>
+
+        <section id="book" class="panel" style="text-align: center; background: #1e3a8a;">
+            <h2 style="margin-bottom: 12px;">Записаться со скидкой 10%</h2>
+            <form onsubmit="event.preventDefault(); alert('Заявка отправлена! (Демо-режим)');">
+                <input type="tel" placeholder="+7 (999) 000-00-00" required>
+                <button type="submit" class="btn">Жду звонка</button>
+            </form>
+        </section>
+    </div>
+    <footer>© 2026 APEX DETAILING • Пример из портфолио Digital Shop</footer>
+
+    <script>
+        var mult = 1;
+        var sumBase = 17500;
+        function setMult(m, btn) {
+            mult = m;
+            document.querySelectorAll('.tab').forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            updateSum();
+        }
+        function toggleOpt(el, price) {
+            el.classList.toggle('active');
+            if (el.classList.contains('active')) { sumBase += price; } else { sumBase -= price; }
+            updateSum();
+        }
+        function updateSum() {
+            document.getElementById('sum').textContent = Math.round(sumBase * mult).toLocaleString('ru-RU') + ' ₽';
+        }
+    </script>
+</body>
+</html>
